@@ -17,17 +17,16 @@ Every game must be:
 
 These are the usual rules for game contributions:
 
-1. Use only `HTML`, `CSS` and `JavaScript`.
-2. While use of AI tools is allowed, but you should know what you are submitting.
-3. Avoid any frameworks and there are no libraries. Plain code only.
-4. No images, audio, video, GIFs, SVG files or custom fonts. Make your visuals with CSS, HTML, text and Unicode characters (like ❤ or ★).
-5. One game per folder and one game per Pull Request.
-6. Desktop-only and mobile-only games are welcome too. Just mention which devices your game supports.
-7. Explain your game. Add a brief "How to play" description to the game page, and include simple comments in your code.
-8. Be able to describe what your code does when I ask. The review is a part of this.
-9. Do not copy another contributor's game and do not use characters, names or code that is not original without permission.
-10. No ads, no trackers, no malicious code, no network request (no fetch, no external links or scripts).
-11. Keep it small. The size of a game folder should not exceed 500KB.
+01. Use only `HTML`, `CSS` and `JavaScript`.
+02. While use of AI tools is allowed, but you should know what you are submitting.
+03. Avoid any frameworks and there are no libraries. Plain code only.
+04. No images, audio, video, GIFs, SVG files or custom fonts. Make your visuals with CSS, HTML, text and Unicode characters (like ❤ or ★).
+05. One game per folder and one game per Pull Request.
+06. Desktop-only and mobile-only games are welcome too. Just mention which devices your game supports.
+07. Be able to describe what your code does when I ask. The review is a part of this.
+08. Do not copy another contributor's game and do not use characters, names or code that is not original without permission.
+09. No ads, no trackers, no malicious code, no network request (no fetch, no external links or scripts).
+10. Keep it small. The size of a game folder should not exceed 500KB.
 
 ## How to contribute
 
@@ -149,9 +148,6 @@ You can start from this:
     <h1>My Game Name</h1>
 
     <!-- Your game goes here -->
-
-    <h2>How to play</h2>
-    <p>Write the controls here.</p>
 
     <script src="script.js"></script>
 </body>
