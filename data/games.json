@@ -17,9 +17,7 @@
                 "puzzle",
                 "casual"
             ],
-            "firstContributor": false,
-            "contributorNumber": 4,
-            "isFirstGame": true
+            "firstContributor": false
         },
         {
             "name": "Guess Number Game",
@@ -37,9 +35,7 @@
                 "number-guessing",
                 "casual"
             ],
-            "firstContributor": false,
-            "contributorNumber": 3,
-            "isFirstGame": true
+            "firstContributor": false
         },
         {
             "name": "Tic-Tac-Toe",
@@ -59,9 +55,7 @@
                 "two-player",
                 "strategy"
             ],
-            "firstContributor": false,
-            "contributorNumber": 2,
-            "isFirstGame": true
+            "firstContributor": false
         },
         {
             "name": "Rock Paper Scissors",
@@ -81,9 +75,7 @@
                 "casual",
                 "quick"
             ],
-            "firstContributor": false,
-            "contributorNumber": 5,
-            "isFirstGame": true
+            "firstContributor": false
         },
         {
             "name": "Schnake",
@@ -100,38 +92,53 @@
                 "snake",
                 "arcade"
             ],
-            "firstContributor": true,
-            "contributorNumber": 1,
-            "isFirstGame": true
+            "firstContributor": true
         }
     ],
     "contributors": [
         {
-            "username": "astyurrr",
-            "profile": "https://github.com/astyurrr",
-            "number": 4
-        },
-        {
-            "username": "it4chiuchiha",
-            "profile": "https://github.com/it4chiuchiha",
-            "number": 3
+            "username": "wiredkonst",
+            "profile": "https://github.com/wiredkonst",
+            "number": 1,
+            "games": 1
         },
         {
             "username": "sabirhusseinbalal",
             "profile": "https://github.com/sabirhusseinbalal",
-            "number": 2
+            "number": 2,
+            "games": 1
+        },
+        {
+            "username": "it4chiuchiha",
+            "profile": "https://github.com/it4chiuchiha",
+            "number": 3,
+            "games": 1
+        },
+        {
+            "username": "astyurrr",
+            "profile": "https://github.com/astyurrr",
+            "number": 4,
+            "games": 1
         },
         {
             "username": "sandglitch",
             "profile": "https://github.com/sandglitch",
-            "number": 5
+            "number": 5,
+            "games": 1
         },
         {
-            "username": "wiredkonst",
-            "profile": "https://github.com/wiredkonst",
-            "number": 1
+            "username": "NikhilForge",
+            "profile": "https://github.com/NikhilForge",
+            "number": 6,
+            "games": 0
+        },
+        {
+            "username": "OpjeTrinity",
+            "profile": "https://github.com/OpjeTrinity",
+            "number": 7,
+            "games": 0
         }
     ],
     "totalGames": 5,
-    "totalContributors": 5
+    "totalContributors": 7
 }

@@ -18,7 +18,10 @@ SITEMAP_FILE = ROOT / "sitemap.xml"
 
 def read_text(path: Path) -> str:
     try:
-        return path.read_text(encoding="utf-8")
+        # Keep the file's original newline style so generated sections do not
+        # cause unrelated line-ending changes across the whole homepage.
+        with path.open("r", encoding="utf-8", newline="") as file:
+            return file.read()
     except OSError as exc:
         raise SystemExit(f"Could not read {path.relative_to(ROOT)}: {exc}") from exc
 
@@ -39,7 +42,9 @@ def marker_block(source: str, start_marker: str, end_marker: str, content: str) 
     if end < start:
         raise SystemExit(f"Markers are in the wrong order: {start_marker} / {end_marker}")
 
-    return source[:start] + "\n" + content + "\n" + source[end:]
+    newline = "\r\n" if "\r\n" in source else "\n"
+    rendered_content = content.replace("\r\n", "\n").replace("\n", newline)
+    return source[:start] + newline + rendered_content + newline + source[end:]
 
 
 def game_path(raw_path: object) -> str:
@@ -94,11 +99,9 @@ def render_game(game: dict) -> str:
     relative_url = game_path(game.get("url"))
     author_url = "https://github.com/" + quote(author, safe="-._~")
 
-    is_first_contributor_game = (
-        game.get("firstContributor") is True
-        or (game.get("contributorNumber") == 1 and game.get("isFirstGame") is True)
-    )
-
+    # The badge is retained as a single game-level flag. Contributor history
+    # no longer needs a firstGame field.
+    is_first_contributor_game = game.get("firstContributor") is True
     classes = "game first-contributor-game" if is_first_contributor_game else "game"
     badge = '<span class="game-badge">1st contributor</span>\n' if is_first_contributor_game else ""
 
@@ -138,20 +141,29 @@ def render_game(game: dict) -> str:
 
 def render_contributor(person: dict) -> str:
     username = person.get("username")
+    number = person.get("number")
+    game_count = person.get("games", 0)
+
     if not isinstance(username, str) or not username.strip():
         raise SystemExit("Invalid contributor username in data/games.json")
+    if type(number) is not int or number < 1:
+        raise SystemExit(f"Invalid contributor number for {username!r} in data/games.json")
+    if type(game_count) is not int or game_count < 0:
+        raise SystemExit(f"Invalid game count for {username!r} in data/games.json")
 
     username = username.strip()
     encoded_username = quote(username, safe="-._~")
     profile_url = f"https://github.com/{encoded_username}"
     avatar_url = f"https://github.com/{encoded_username}.png?size=112"
+    game_label = "game" if game_count == 1 else "games"
 
     return (
         '<div class="contributor">\n'
         f'  <img src="{escape(avatar_url)}" alt="{escape(username)} profile picture" '
         'width="56" height="56" loading="lazy">\n'
         '  <div>\n'
-        f'    <h3>{escape(username)}</h3>\n'
+        f'    <h3>#{number} {escape(username)}</h3>\n'
+        f'    <p>{game_count} {game_label}</p>\n'
         f'    <a href="{escape(profile_url)}" target="_blank" rel="noopener noreferrer">View profile</a>\n'
         '  </div>\n'
         '</div>'
@@ -193,14 +205,15 @@ def main() -> None:
     contributors = data.get("contributors", [])
     if not isinstance(games, list) or not isinstance(contributors, list):
         raise SystemExit("The 'games' and 'contributors' values must both be JSON arrays.")
-
     if not all(isinstance(game, dict) for game in games):
         raise SystemExit("Every item in data/games.json 'games' must be an object.")
     if not all(isinstance(person, dict) for person in contributors):
         raise SystemExit("Every item in data/games.json 'contributors' must be an object.")
 
-    homepage = read_text(INDEX_FILE)
+    # Always display contributors in their permanent contributor-number order.
+    contributors = sorted(contributors, key=lambda person: person.get("number", 0))
 
+    homepage = read_text(INDEX_FILE)
     games_html = "\n".join(render_game(game) for game in games)
     if not games_html:
         games_html = '<p class="empty-message">No games have been added yet. Be the first to contribute!</p>'
@@ -234,7 +247,9 @@ def main() -> None:
         contributors_html,
     )
 
-    INDEX_FILE.write_text(homepage, encoding="utf-8")
+    # Do not let the host OS rewrite the original line endings in index.html.
+    with INDEX_FILE.open("w", encoding="utf-8", newline="") as file:
+        file.write(homepage)
     write_sitemap(games)
 
     print(f"Generated homepage with {len(games)} games and {len(contributors)} contributors.")
