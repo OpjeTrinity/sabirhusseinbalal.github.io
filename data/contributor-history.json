@@ -3,27 +3,37 @@
         {
             "username": "wiredkonst",
             "number": 1,
-            "firstGame": "schnake"
+            "games": 1
         },
         {
             "username": "sabirhusseinbalal",
             "number": 2,
-            "firstGame": "tic-tac-toe"
+            "games": 1
         },
         {
             "username": "it4chiuchiha",
             "number": 3,
-            "firstGame": "guess-number"
+            "games": 1
         },
         {
             "username": "astyurrr",
             "number": 4,
-            "firstGame": "remember-the-sequence"
+            "games": 1
         },
         {
             "username": "sandglitch",
             "number": 5,
-            "firstGame": "rock-paper-scissors"
+            "games": 1
+        },
+        {
+            "username": "NikhilForge",
+            "number": 6,
+            "games": 0
+        },
+        {
+            "username": "OpjeTrinity",
+            "number": 7,
+            "games": 0
         }
     ]
 }
