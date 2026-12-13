@@ -137,8 +137,14 @@
             "profile": "https://github.com/OpjeTrinity",
             "number": 7,
             "games": 0
+        },
+        {
+            "username": "rishav-raj-genx",
+            "profile": "https://github.com/rishav-raj-genx",
+            "number": 8,
+            "games": 0
         }
     ],
     "totalGames": 5,
-    "totalContributors": 7
+    "totalContributors": 8
 }
