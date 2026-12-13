@@ -1,3 +1,4 @@
+
 name: Check Game Pull Request
 
 on:
@@ -11,6 +12,7 @@ permissions:
 jobs:
   check-game:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repository
@@ -31,26 +33,44 @@ jobs:
           from html.parser import HTMLParser
           from pathlib import Path
 
-          base = os.environ["BASE_SHA"]
-          head = os.environ["HEAD_SHA"]
+          base = os.environ["BASE_SHA"].strip()
+          head = os.environ["HEAD_SHA"].strip()
           author = os.environ["AUTHOR"].strip().casefold()
 
-          REQUIRED_FILES = [
+          REQUIRED_FILES = (
               "index.html",
               "script.js",
               "style.css"
+          )
+
+          EXTERNAL_LINK_PATTERN = re.compile(
+              r"https?://|(?<!:)//[A-Z0-9.-]+\.[A-Z]{2,}",
+              re.IGNORECASE
+          )
+
+          NETWORK_PATTERNS = [
+              re.compile(r"\bfetch\s*\(", re.IGNORECASE),
+              re.compile(r"\bXMLHttpRequest\b", re.IGNORECASE),
+              re.compile(r"\bWebSocket\b", re.IGNORECASE),
+              re.compile(r"\bEventSource\b", re.IGNORECASE),
+              re.compile(r"\bsendBeacon\s*\(", re.IGNORECASE),
+              re.compile(r"\bimportScripts\s*\(", re.IGNORECASE)
           ]
 
           class GamePageParser(HTMLParser):
+
               def __init__(self):
                   super().__init__(convert_charrefs=True)
+
                   self.in_head = False
                   self.in_title = False
+
                   self.title_parts = []
                   self.meta = {}
 
               def handle_starttag(self, tag, attrs):
                   tag = tag.lower()
+
                   attributes = {
                       key.lower(): (value or "")
                       for key, value in attrs
@@ -63,7 +83,9 @@ jobs:
                       self.in_title = True
 
                   elif tag == "meta" and self.in_head:
-                      name = attributes.get("name", "").strip().lower()
+                      name = attributes.get(
+                          "name", ""
+                      ).strip().lower()
 
                       if name:
                           self.meta[name] = attributes.get(
@@ -86,10 +108,13 @@ jobs:
           def exists_in_base(path):
               result = subprocess.run(
                   ["git", "cat-file", "-e", f"{base}:{path}"],
-                  capture_output=True
+                  stdout=subprocess.DEVNULL,
+                  stderr=subprocess.DEVNULL
               )
+
               return result.returncode == 0
 
+          # Find all changed files in the pull request.
           changed = subprocess.run(
               ["git", "diff", "--name-only", f"{base}...{head}"],
               capture_output=True,
@@ -100,33 +125,43 @@ jobs:
           errors = []
           games = set()
 
-          # Check changed paths
+          # Only files inside one game folder are permitted.
           for path in changed:
               parts = path.split("/")
 
-              if parts[0] != "games" or len(parts) != 4:
+              if (
+                  len(parts) != 4
+                  or parts[0] != "games"
+                  or any(part in {"", ".", ".."} for part in parts)
+              ):
                   errors.append(
                       f"This file is not allowed in a game PR: {path}"
                   )
-              else:
-                  games.add((parts[1], parts[2]))
+                  continue
 
+              games.add((parts[1], parts[2]))
+
+          # A PR must target exactly one game.
           if len(games) != 1:
               errors.append(
                   "A pull request must add or change exactly one game."
               )
 
-          for user, game in games:
+          for user, game in sorted(games):
 
               # New games must use the contributor's own folder.
-              if user.casefold() != author and not exists_in_base(
-                  f"games/{user}/{game}"
+              # Existing games can be improved by other contributors.
+              if (
+                  user.casefold() != author
+                  and not exists_in_base(f"games/{user}/{game}")
               ):
                   errors.append(
-                      f"A new game must go in your own folder: "
-                      f"games/{author}/ (you used games/{user}/)."
+                      "A new game must go in your own folder: "
+                      f"games/{author}/ "
+                      f"(you used games/{user}/)."
                   )
 
+              # Game folder names must be lowercase.
               if not re.fullmatch(r"[a-z0-9-]+", game):
                   errors.append(
                       f"Game folder name '{game}' must use lowercase "
@@ -135,26 +170,44 @@ jobs:
 
               folder = Path("games") / user / game
 
-              if not folder.is_dir():
+              # The game folder must exist and must not be a symlink.
+              if folder.is_symlink() or not folder.is_dir():
                   errors.append(
                       f"Folder {folder} was removed or is missing."
                   )
                   continue
 
-              # Exactly three files.
-              names = sorted(p.name for p in folder.iterdir())
+              # Check exact filenames and require regular files.
+              entries = list(folder.iterdir())
+              names = sorted(entry.name for entry in entries)
 
-              if names != REQUIRED_FILES:
+              regular_files = all(
+                  (folder / name).is_file()
+                  and not (folder / name).is_symlink()
+                  for name in REQUIRED_FILES
+              )
+
+              has_symlinks = any(
+                  entry.is_symlink()
+                  for entry in entries
+              )
+
+              if (
+                  names != list(REQUIRED_FILES)
+                  or not regular_files
+                  or has_symlinks
+              ):
                   errors.append(
-                      "The folder must contain exactly index.html, "
-                      f"style.css and script.js. Found: {names}"
+                      "The folder must contain exactly three regular "
+                      "files: index.html, style.css and script.js. "
+                      f"Found: {names}"
                   )
+                  continue
 
               # Keep the 500 KB limit.
               total = sum(
-                  p.stat().st_size
-                  for p in folder.rglob("*")
-                  if p.is_file()
+                  (folder / name).stat().st_size
+                  for name in REQUIRED_FILES
               )
 
               if total > 500 * 1024:
@@ -163,116 +216,107 @@ jobs:
                       "The limit is 500 KB."
                   )
 
-              # Check for external links and network requests.
-              for name in names:
+              # Check source files for external URLs and network APIs.
+              # These are basic policy checks, not a security sandbox.
+              for name in REQUIRED_FILES:
                   file = folder / name
-
-                  if not file.is_file():
-                      continue
 
                   source = file.read_text(
                       encoding="utf-8",
                       errors="ignore"
                   )
 
-                  if re.search(
-                      r"https?://",
-                      source,
-                      re.IGNORECASE
-                  ):
+                  if EXTERNAL_LINK_PATTERN.search(source):
                       errors.append(
                           f"{name}: external links are not allowed."
                       )
 
-                  if re.search(
-                      r"\bfetch\s*\(|XMLHttpRequest|WebSocket",
-                      source,
-                      re.IGNORECASE
-                  ):
-                      errors.append(
-                          f"{name}: network requests are not allowed."
-                      )
+                  for pattern in NETWORK_PATTERNS:
+                      if pattern.search(source):
+                          errors.append(
+                              f"{name}: network requests are not allowed."
+                          )
+                          break
 
-              # Check the game's HTML and metadata.
+              # Check HTML title and metadata.
               index = folder / "index.html"
 
-              if index.is_file():
-                  source = index.read_text(
-                      encoding="utf-8",
-                      errors="replace"
+              source = index.read_text(
+                  encoding="utf-8",
+                  errors="replace"
+              )
+
+              parser = GamePageParser()
+              parser.feed(source)
+              parser.close()
+
+              title = " ".join(
+                  "".join(parser.title_parts).split()
+              )
+
+              if not title:
+                  errors.append(
+                      "index.html needs a <title> with the game name."
                   )
 
-                  parser = GamePageParser()
-                  parser.feed(source)
-                  parser.close()
+              # Viewport is required for correct page setup.
+              viewport = parser.meta.get("viewport", "")
 
-                  title = " ".join(
-                      "".join(parser.title_parts).split()
+              if "width=device-width" not in viewport.lower():
+                  errors.append(
+                      "index.html needs a viewport meta tag "
+                      "with width=device-width."
                   )
 
-                  if not title:
+              # Required game metadata.
+              required_metadata = {
+                  "description": "game description",
+                  "game:platforms": "supported devices",
+                  "game:controls": "game controls",
+                  "game:tags": "game tags"
+              }
+
+              for meta_name, label in required_metadata.items():
+
+                  value = parser.meta.get(meta_name, "").strip()
+
+                  if not value:
                       errors.append(
-                          "index.html needs a <title> with the game name."
+                          f'index.html needs a non-empty '
+                          f'<meta name="{meta_name}" content="..."> '
+                          f"for {label}."
                       )
+                      continue
 
-                  # Viewport is required for correct page setup,
-                  # not because every game must support mobile.
-                  viewport = parser.meta.get("viewport", "")
+                  # Platforms, controls and tags need at least one value.
+                  if meta_name != "description":
 
-                  if "width=device-width" not in viewport.lower():
-                      errors.append(
-                          "index.html needs a viewport meta tag "
-                          "with width=device-width."
-                      )
+                      values = [
+                          item.strip()
+                          for item in value.split(",")
+                          if item.strip()
+                      ]
 
-                  # Required metadata.
-                  required_metadata = {
-                      "description": "game description",
-                      "game:platforms": "supported devices",
-                      "game:controls": "game controls",
-                      "game:tags": "game tags"
-                  }
-
-                  for meta_name, label in required_metadata.items():
-                      value = parser.meta.get(meta_name, "").strip()
-
-                      if not value:
+                      if not values:
                           errors.append(
-                              f"index.html needs a non-empty "
-                              f'<meta name="{meta_name}" content="..."> '
-                              f"for {label}."
+                              f"{meta_name} needs at least one value."
                           )
-                          continue
 
-                      # Platforms, controls and tags must contain
-                      # at least one comma-separated value.
-                      if meta_name != "description":
-                          values = [
-                              item.strip()
-                              for item in value.split(",")
-                              if item.strip()
-                          ]
+              # Likes issue is optional, but must be a positive number.
+              likes_issue = parser.meta.get(
+                  "game:likes-issue", ""
+              ).strip()
 
-                          if not values:
-                              errors.append(
-                                  f"{meta_name} needs at least one value."
-                              )
+              if likes_issue and not re.fullmatch(
+                  r"[1-9][0-9]*",
+                  likes_issue
+              ):
+                  errors.append(
+                      "game:likes-issue must be a positive "
+                      "GitHub issue number, or left empty."
+                  )
 
-                  # Likes issue is optional, but must be a positive
-                  # GitHub issue number when provided.
-                  likes_issue = parser.meta.get(
-                      "game:likes-issue", ""
-                  ).strip()
-
-                  if likes_issue and not re.fullmatch(
-                      r"[1-9][0-9]*",
-                      likes_issue
-                  ):
-                      errors.append(
-                          "game:likes-issue must be a positive "
-                          "GitHub issue number, or left empty."
-                      )
-
+          # Report all discovered problems.
           if errors:
               print("Problems found:")
 
@@ -281,5 +325,5 @@ jobs:
 
               raise SystemExit(1)
 
-          print("All checks passed.")
+          print("All checks passed!")
           PY
