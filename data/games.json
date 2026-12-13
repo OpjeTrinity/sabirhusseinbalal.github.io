@@ -47,10 +47,12 @@
             "url": "games/sabirhusseinbalal/tic-tac-toe/",
             "description": "A two-player Tic-Tac-Toe game. Take turns placing X and O.",
             "platforms": [
-                "desktop"
+                "desktop",
+                "mobile"
             ],
             "controls": [
-                "mouse"
+                "mouse",
+                "touch"
             ],
             "tags": [
                 "board-game",
