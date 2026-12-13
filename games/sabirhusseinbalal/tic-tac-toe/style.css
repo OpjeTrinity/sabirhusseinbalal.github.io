@@ -39,8 +39,8 @@
 
         .board {
             display: grid;
-            grid-template-columns: repeat(3, 90px);
-            grid-template-rows: repeat(3, 90px);
+            grid-template-columns: repeat(3, min(90px, 25vw));
+            grid-template-rows: repeat(3, min(90px, 25vw));
             gap: 10px;
             background: #0f172a;
             padding: 10px;
@@ -92,4 +92,38 @@
 
         #reset-btn:hover {
             background: #2563eb;
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .how-to-play {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #94a3b8;
+            max-width: 30ch;
+            margin: 0 auto;
+        }
+
+        /* Smaller cells and tighter spacing on narrow screens. */
+        @media (max-width: 400px) {
+            body {
+                padding: 0.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .board {
+                gap: 6px;
+                padding: 6px;
+            }
+
+            .cell {
+                font-size: clamp(1.5rem, 9vw, 2.5rem);
+            }
         }
