@@ -62,6 +62,28 @@
             "isFirstGame": true
         },
         {
+            "name": "Rock Paper Scissors",
+            "author": "sandglitch",
+            "url": "games/sandglitch/rock-paper-scissors/",
+            "description": "Play Rock Paper Scissors against a computer that picks at random. Track your wins, ties and losses.",
+            "platforms": [
+                "desktop",
+                "mobile"
+            ],
+            "controls": [
+                "mouse",
+                "touch"
+            ],
+            "tags": [
+                "classic",
+                "casual",
+                "quick"
+            ],
+            "firstContributor": false,
+            "contributorNumber": 5,
+            "isFirstGame": true
+        },
+        {
             "name": "Schnake",
             "author": "wiredkonst",
             "url": "games/wiredkonst/schnake/",
@@ -98,11 +120,16 @@
             "number": 2
         },
         {
+            "username": "sandglitch",
+            "profile": "https://github.com/sandglitch",
+            "number": 5
+        },
+        {
             "username": "wiredkonst",
             "profile": "https://github.com/wiredkonst",
             "number": 1
         }
     ],
-    "totalGames": 4,
-    "totalContributors": 4
+    "totalGames": 5,
+    "totalContributors": 5
 }

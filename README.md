@@ -25,6 +25,7 @@ Here are the games people have shared so far. Pick any and have fun!
 | Matrica | [@astyurrr](https://github.com/astyurrr) | [Play](https://sabirhusseinbalal.github.io/games/astyurrr/remember-the-sequence/) |
 | Guess Number Game | [@it4chiuchiha](https://github.com/it4chiuchiha) | [Play](https://sabirhusseinbalal.github.io/games/it4chiuchiha/guess-number/) |
 | Tic-Tac-Toe | [@sabirhusseinbalal](https://github.com/sabirhusseinbalal) | [Play](https://sabirhusseinbalal.github.io/games/sabirhusseinbalal/tic-tac-toe/) |
+| Rock Paper Scissors | [@sandglitch](https://github.com/sandglitch) | [Play](https://sabirhusseinbalal.github.io/games/sandglitch/rock-paper-scissors/) |
 | Schnake | [@wiredkonst](https://github.com/wiredkonst) <sup>1st contributor</sup> | [Play](https://sabirhusseinbalal.github.io/games/wiredkonst/schnake/) |
 <!-- GAMES:END -->
 

@@ -19,6 +19,11 @@
             "username": "astyurrr",
             "number": 4,
             "firstGame": "remember-the-sequence"
+        },
+        {
+            "username": "sandglitch",
+            "number": 5,
+            "firstGame": "rock-paper-scissors"
         }
     ]
 }
