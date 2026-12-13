@@ -236,7 +236,29 @@ async function loadGames() {
                 const info = document.createElement('div');
 
                 const name = document.createElement('h3');
-                name.textContent = person.username;
+
+                const number = Number(person.number);
+
+                name.textContent =
+                    Number.isInteger(number) && number > 0
+                        ? `#${number} ${person.username}`
+                        : person.username;
+
+                // Contributor's game count
+
+                const gameCount = Number(person.games);
+
+                const totalGames =
+                    Number.isInteger(gameCount) && gameCount >= 0
+                        ? gameCount
+                        : 0;
+
+                const gameTotal = document.createElement('p');
+
+                gameTotal.textContent =
+                    `${totalGames} ${totalGames === 1 ? 'game' : 'games'}`;
+
+                // Profile link
 
                 const link = document.createElement('a');
                 link.href = person.profile;
@@ -244,7 +266,7 @@ async function loadGames() {
                 link.rel = 'noopener noreferrer';
                 link.textContent = 'View profile';
 
-                info.append(name, link);
+                info.append(name, gameTotal, link);
 
                 card.append(avatar, info);
 
