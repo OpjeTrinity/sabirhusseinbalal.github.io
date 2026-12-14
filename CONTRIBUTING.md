@@ -109,7 +109,12 @@ A few naming things:
 - There are exactly these three files, and they are always named as such in every game.
 - No README, image or other file in a game folder.
 - Games can be added as you like. Each is assigned its own folder and its own pull request.
-- Don't change the website files (the main `index.html`, `style.css`, `app.js`, or anything in `data/`).
+
+- For normal game contributions, don't change the main website files (`index.html`, `style.css`, `app.js` or anything in `data/`).
+
+- If you're working on a separate issue that specifically asks you to update the website, you may edit the files mentioned in that issue after maintainer approval and assignment.
+
+- Some sections of the main `index.html` are generated automatically by Python. Don't manually edit content inside the `GAMES`, `CONTRIBUTORS`, `TOTAL_GAMES` or `TOTAL_CONTRIBUTORS` markers. Those sections are updated by GitHub Actions.
 
 ## Your index.html
 
