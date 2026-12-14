@@ -143,8 +143,14 @@
             "profile": "https://github.com/rishav-raj-genx",
             "number": 8,
             "games": 0
+        },
+        {
+            "username": "rakeshdeka",
+            "profile": "https://github.com/rakeshdeka",
+            "number": 9,
+            "games": 0
         }
     ],
     "totalGames": 5,
-    "totalContributors": 8
+    "totalContributors": 9
 }
