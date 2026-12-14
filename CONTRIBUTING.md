@@ -230,7 +230,7 @@ Only reference your own game files:
 ### 7. Save and upload your work
 
 ```bash
-git add .
+git add games/your-username/your-game-name/
 git commit -m "Add memory game"
 git push origin add-your-game-name
 ```
