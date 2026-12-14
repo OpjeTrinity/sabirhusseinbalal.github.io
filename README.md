@@ -118,7 +118,7 @@ Don't know Git or GitHub very well? That's okay. We've all started somewhere.
 
 Many thanks to all who have supported this project!
 
-[![Contributors](https://contrib.rocks/image?repo=sabirhusseinbalal/sabirhusseinbalal.github.io&v=3)](https://github.com/sabirhusseinbalal/sabirhusseinbalal.github.io/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=sabirhusseinbalal/sabirhusseinbalal.github.io&v=4)](https://github.com/sabirhusseinbalal/sabirhusseinbalal.github.io/graphs/contributors)
 
 Want to be part of it? We'd love to have you!
 
