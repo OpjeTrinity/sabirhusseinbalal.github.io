@@ -69,7 +69,7 @@ These are the usual rules for game contributions:
 
 01. Use only `HTML`, `CSS` and `JavaScript`.
 02. While use of AI tools is allowed, you should know what you are submitting.
-03. Avoid any frameworks and there are no libraries. Plain code only.
+03. Avoid frameworks and external libraries. Plain code only.
 04. No images, audio, video, GIFs, SVG files or custom fonts. Make your visuals with CSS, HTML, text and Unicode characters (like ❤ or ★).
 05. One game per folder and one game per Pull Request.
 06. Desktop-only and mobile-only games are welcome too. Just mention which devices your game supports.
