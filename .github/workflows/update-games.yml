@@ -1,3 +1,4 @@
+
 name: Update Game Collection
 
 on:
@@ -6,6 +7,9 @@ on:
       - main
     paths:
       - "games/**"
+      - "app.js"
+      - "index.html"
+      - "style.css"
       - "scripts/update_collection.py"
       - "scripts/generate_site.py"
       - ".github/workflows/update-games.yml"
