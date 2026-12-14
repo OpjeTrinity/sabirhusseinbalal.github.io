@@ -49,23 +49,23 @@ There are different ways to help:
 
 **Make a game**
 
-Have an idea? Build a simple browser game and share it with us.
+- Have an idea? Build a simple browser game and share it with us.
 
 **Fix something**
 
-Found a bug in an existing game or noticed something that isn't working properly? Help us fix it.
+- Found a bug in an existing game or noticed something that isn't working properly? Help us fix it.
 
 **Improve the website**
 
-You can help with the homepage, mobile layout, accessibility, search, and other small improvements.
+- You can help with the homepage, mobile layout, accessibility, search, and other small improvements.
 
 **Help with documentation**
 
-Improve the README, explain something, fix unclear instructions or help translate the project into another language.
+- Improve the README, explain something, fix unclear instructions or help translate the project into another language.
 
 **Test and share ideas**
 
-Try the games, check how they work on different devices, report problems or suggest something new.
+- Try the games, check how they work on different devices, report problems or suggest something new.
 
 Small contributions matter too. You don't have to build something huge.
 
