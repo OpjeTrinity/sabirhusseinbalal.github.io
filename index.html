@@ -145,8 +145,19 @@
               <h2>Explore Games</h2>
               <p>Find a game and give it a try.</p>
             </div>
+            <input
+              hidden
+              id="game-search"
+              type="search"
+              aria-label="Search games by name, username or tag"
+              aria-controls="game-list"
+              placeholder="Search by name, username or tag"
+            />
           </div>
 
+          <p id="game-search-empty" role="status" hidden>
+            No games found. Try another name, username or tag!
+          </p>
         <div class="games" id="game-list">
         
           <!-- GAMES:START -->
