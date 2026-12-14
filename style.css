@@ -249,7 +249,35 @@ body {
 }
 
 
+.games-section .section-heading {
+    flex-wrap: wrap;
+}
+
+#game-search {
+    width: min(100%, 320px);
+    padding: 12px 14px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid #666;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 16px;
+}
+
+#game-search::placeholder,
+#game-search-empty {
+    color: var(--muted);
+}
+
+#game-search:focus {
+    outline: 2px solid var(--red);
+}
+
 /* GAME CARDS */
+
+.game[hidden] {
+    display: none;
+}
 
 .games {
     display: grid;

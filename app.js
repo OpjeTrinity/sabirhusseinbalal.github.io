@@ -164,6 +164,28 @@ function createGameCard(game) {
 }
 
 
+const gameSearch = document.getElementById('game-search');
+const emptyMessage = document.getElementById('game-search-empty');
+
+function filterGames() {
+    const query = gameSearch.value.trim().toLowerCase();
+    let matches = 0;
+
+    for (const card of document.querySelectorAll('#game-list .game')) {
+        const fields = card.querySelectorAll('h3, .game-author a, .game-chip.tag');
+        card.hidden = query !== '' && !Array.from(fields).some(field =>
+            field.textContent.toLowerCase().includes(query)
+        );
+        if (!card.hidden) matches++;
+    }
+
+    emptyMessage.hidden = !query || matches > 0;
+}
+
+gameSearch.addEventListener('input', filterGames);
+gameSearch.hidden = false;
+filterGames();
+
 // Load games from data/games.json
 
 async function loadGames() {
@@ -200,6 +222,7 @@ async function loadGames() {
             games.forEach(game => {
                 gameList.appendChild(createGameCard(game));
             });
+            filterGames();
         }
 
         // Display contributors
