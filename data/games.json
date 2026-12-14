@@ -68,7 +68,8 @@
             ],
             "controls": [
                 "mouse",
-                "touch"
+                "touch",
+                "keyboard"
             ],
             "tags": [
                 "classic",
