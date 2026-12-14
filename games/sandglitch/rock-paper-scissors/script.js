@@ -9,6 +9,11 @@ const CHOICES = {
 };
 
 const CHOICE_NAMES = Object.keys(CHOICES);
+const KEY_TO_CHOICE = {
+    r: "rock",
+    p: "paper",
+    s: "scissors"
+};
 
 // The running score for the current visit.
 const score = {
@@ -16,6 +21,9 @@ const score = {
     computer: 0,
     ties: 0
 };
+
+// Rounds resolve immediately, so input is only blocked if a future waiting state is added.
+let isWaitingForAction = false;
 
 const playerMoveIcon = document.getElementById("player-move");
 const playerMoveName = document.getElementById("player-move-name");
@@ -110,6 +118,32 @@ function resetScore() {
     delete resultElement.dataset.result;
 }
 
+// Play a round when the player presses R, P or S.
+function handleKeyboardChoice(event) {
+    if (isWaitingForAction || event.repeat) {
+        return;
+    }
+
+    // Ignore shortcuts while typing in an editable field.
+    const target = event.target;
+    const isEditableTarget = target instanceof HTMLElement && (
+        target.isContentEditable ||
+        target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT"
+    );
+    if (isEditableTarget || event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+    }
+
+    const choice = KEY_TO_CHOICE[event.key.toLowerCase()];
+    if (!choice) {
+        return;
+    }
+
+    playRound(choice);
+}
+
 moveButtons.forEach((button) => {
     button.addEventListener("click", () => {
         playRound(button.dataset.choice);
@@ -117,5 +151,6 @@ moveButtons.forEach((button) => {
 });
 
 resetButton.addEventListener("click", resetScore);
+document.addEventListener("keydown", handleKeyboardChoice);
 
 updateScoreboard();
