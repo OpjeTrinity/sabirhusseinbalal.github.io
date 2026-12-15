@@ -150,8 +150,14 @@
             "profile": "https://github.com/rakeshdeka",
             "number": 9,
             "games": 0
+        },
+        {
+            "username": "rahulkrishnavinod123-dev",
+            "profile": "https://github.com/rahulkrishnavinod123-dev",
+            "number": 10,
+            "games": 0
         }
     ],
     "totalGames": 5,
-    "totalContributors": 9
+    "totalContributors": 10
 }
