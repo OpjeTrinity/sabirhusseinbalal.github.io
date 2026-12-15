@@ -4,7 +4,13 @@ const num = document.getElementById("num");
 const checkbtn = document.getElementById("checkbtn");
 const reset = document.getElementById("reset");
 
-let secretNum = Math.floor(Math.random() * 100) + 1;
+function generateSecretNum() {
+  const randomValues = new Uint32Array(1);
+  window.crypto.getRandomValues(randomValues);
+  return (randomValues[0] % 100) + 1;
+}
+
+let secretNum = generateSecretNum();
 
 function showInvalid(message) {
   msg.textContent = message;
@@ -47,7 +53,7 @@ function checkGuess() {
 }
 
 function resetGame() {
-  secretNum = Math.floor(Math.random() * 100) + 1;
+  secretNum = generateSecretNum();
   input.value = "";
   msg.textContent = "Start guessing...";
   msg.style.color = "#e5e5ff";
