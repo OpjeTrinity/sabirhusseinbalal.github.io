@@ -470,10 +470,20 @@ body {
     transform: translateY(-4px);
 }
 
+
+.contributor > div {
+    min-width: 0;
+    flex: 1;
+}
+
 .contributor h3 {
     font-size: 17px;
     margin-bottom: 8px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.4;
 }
+
 
 .contributor p {
     color: var(--muted);
